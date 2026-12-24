@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f5ec">
+<title> Christmas for cutie pie </title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap');
+:root{--cream:#f8f5ec;--paper:#fffdf7;--green:#294638;--gold:#bd9852;--ink:#514b40;--muted:#8b806e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+button{font:inherit}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.flake{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.75;filter:blur(.3px);animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+.page{min-height:100svh;position:relative;overflow:hidden}
+#home{display:flex;align-items:center;padding:30px clamp(25px,6.3vw,90px);background:radial-gradient(ellipse at 80% 30%,#fffdf7 0,transparent 40%),linear-gradient(115deg,#fbf9f2,#f4efe3)}
+.topmark{position:absolute;top:22px;left:clamp(25px,6.3vw,90px);font-family:'Cormorant Garamond',serif;font-size:clamp(22px,3vw,32px);letter-spacing:.13em;color:#34473b}
+.hero{width:min(100%,1100px);margin:80px auto 35px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:4vw}
+.eyebrow{font-size:12px;letter-spacing:.34em;text-transform:uppercase;font-weight:600;color:#9c8050;margin-bottom:34px}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(76px,11vw,145px);line-height:.72;font-weight:500;letter-spacing:-.055em;color:var(--green);margin:0}
+.script{font-family:'Great Vibes',cursive;font-size:clamp(78px,11vw,140px);line-height:1.05;color:var(--gold);margin:8px 0 30px 4px;white-space:nowrap}
+.intro{font-size:clamp(15px,1.5vw,19px);line-height:2.05;color:#817766;max-width:570px;margin:0 0 30px}
+.open-btn{display:inline-flex;align-items:center;gap:13px;border:1px solid #b99a62;background:#fffdf8;color:#80663b;padding:15px 23px;border-radius:3px;letter-spacing:.15em;text-transform:uppercase;font-size:11px;font-weight:600;cursor:pointer;transition:.3s;box-shadow:0 8px 22px #8f774018}
+.open-btn:hover{background:var(--green);color:#fff;border-color:var(--green);transform:translateY(-3px);box-shadow:0 12px 25px #29463822}
+.open-btn span{font-size:17px;transition:transform .3s}.open-btn:hover span{transform:translateX(4px)}
+.scene{height:min(620px,72vh);min-height:420px;position:relative;display:flex;align-items:center;justify-content:center}
+.glow{position:absolute;width:75%;aspect-ratio:1;border-radius:50%;background:#e9d8b6;filter:blur(65px);opacity:.36}
+.tree-wrap{position:relative;width:min(100%,430px);height:100%;display:flex;align-items:center;justify-content:center;animation:float 5s ease-in-out infinite;cursor:pointer;outline:none; -webkit-tap-highlight-color:transparent}
+.tree-wrap:focus-visible{filter:drop-shadow(0 0 12px #c9a45c)}
+.tree-wrap:hover .tree{filter:drop-shadow(0 13px 16px #334b3840) brightness(1.08)}
+.tree-wrap:active{transform:scale(.97)}
+@keyframes float{50%{transform:translateY(-9px)}}
+.tree{position:relative;width:0;height:0;border-left:145px solid transparent;border-right:145px solid transparent;border-bottom:340px solid #345847;filter:drop-shadow(9px 13px 12px #334b3826);margin-top:-40px}
+.tree:before{content:"";position:absolute;left:-117px;top:88px;width:0;height:0;border-left:117px solid transparent;border-right:117px solid transparent;border-bottom:275px solid #416a52}
+.tree:after{content:"";position:absolute;left:-87px;top:175px;width:0;height:0;border-left:87px solid transparent;border-right:87px solid transparent;border-bottom:210px solid #52785d}
+.trunk{position:absolute;width:43px;height:68px;background:#806044;top:calc(50% + 110px);left:50%;transform:translateX(-50%);z-index:-1}
+.star{position:absolute;top:28px;left:50%;transform:translateX(-50%);font-size:53px;color:#c9a45c;text-shadow:0 0 24px #e4c77d;z-index:2}
+.bauble{position:absolute;width:17px;height:17px;border-radius:50%;background:#d6b46d;box-shadow:inset -4px -4px 5px #75572d33,0 0 9px #e6cb8b66;z-index:3}
+.b1{top:145px;left:-83px}.b2{top:195px;left:65px;background:#a64f42}.b3{top:260px;left:-30px;background:#d7bd86}.b4{top:300px;left:78px}.b5{top:225px;left:-112px;background:#a64f42}.b6{top:350px;left:15px;background:#a64f42}
+.garland{position:absolute;left:-116px;top:170px;width:232px;height:120px;border-bottom:2px solid #d7bd86;border-radius:0 0 50% 50%;transform:rotate(-7deg);z-index:4;opacity:.8}
+.gift{position:absolute;bottom:42px;right:4%;font-size:65px;filter:drop-shadow(0 10px 8px #6b513326);transform:rotate(9deg);animation:gift 3s ease-in-out infinite}
+@keyframes gift{50%{transform:rotate(2deg) translateY(-8px)}}
+.cookie{position:absolute;top:13%;left:0;font-size:68px;filter:drop-shadow(0 8px 7px #7c4b2925);transform:rotate(-15deg);animation:float 4.5s ease-in-out infinite}
+.candy{position:absolute;right:0;top:25%;font-size:44px;transform:rotate(20deg)}
+.sparkle{position:absolute;color:#c3a56d;font-size:23px;animation:twinkle 2.5s ease-in-out infinite}
+.s1{left:8%;top:45%}.s2{right:10%;bottom:25%;animation-delay:1s}.s3{left:22%;bottom:12%;animation-delay:.6s}
+@keyframes twinkle{50%{opacity:.25;transform:scale(.7)}}
+#letterPage{display:none;min-height:100svh;padding:70px 22px 90px;background:radial-gradient(ellipse at 50% 0%,#fffdf7,#f2ecdf 75%)}
+#letterPage.show{display:block;animation:pageIn .85s ease both}
+@keyframes pageIn{from{opacity:0;transform:scale(.97) translateY(18px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.letter-top{max-width:970px;margin:0 auto 20px;display:flex;justify-content:space-between;align-items:center;color:#8b7958}
+.letter-brand{font-family:'Cormorant Garamond',serif;letter-spacing:.15em;font-size:22px}
+.back{border:0;background:transparent;color:#8a7650;cursor:pointer;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:10px 0;border-bottom:1px solid #c9b68f}
+.back:hover{color:var(--green)}
+.letter-shell{max-width:970px;margin:0 auto;position:relative}
+.letter-deco{position:absolute;font-size:64px;filter:drop-shadow(0 7px 7px #6d4c2420);z-index:2;user-select:none}
+.cookie-deco{left:-42px;top:12px;transform:rotate(-15deg)}.gift-deco{right:-35px;top:-14px;transform:rotate(10deg)}
+.letter{position:relative;background:rgba(255,253,247,.93);border:1px solid #e2d8c4;border-radius:34px 34px 4px 4px;padding:clamp(35px,7vw,82px) clamp(28px,8vw,96px);box-shadow:0 22px 70px #69563812;overflow:hidden}
+.letter:before{content:"";position:absolute;inset:12px;border:1px solid #eee6d7;border-radius:25px 25px 2px 2px;pointer-events:none}
+.letter-inner{position:relative;z-index:1;max-width:760px;margin:auto}
+.letter-label{display:flex;align-items:center;justify-content:center;gap:18px;color:#a38a5d;font-size:11px;letter-spacing:.32em;text-transform:uppercase;margin-bottom:38px}
+.letter-label:before,.letter-label:after{content:"";width:52px;height:1px;background:#c9b486}
+.salutation{font-family:'Great Vibes',cursive;font-size:clamp(42px,6vw,62px);color:#9b7a48;margin:0 0 25px}
+.letter-copy{font-family:'Cormorant Garamond',serif;font-size:clamp(19px,2.2vw,24px);line-height:1.9;color:#655e52}
+.letter-copy p{margin:0 0 23px}
+.letter-copy em{font-style:italic}
+.signoff{font-family:'Great Vibes',cursive;font-size:39px;color:#9b7a48;margin:32px 0 0}
+.signature{font-family:'Cormorant Garamond',serif;font-size:23px;letter-spacing:.06em;color:#536052;margin-top:4px}
+.bottom-sprig{text-align:center;color:#c1a46c;font-size:24px;letter-spacing:.5em;margin-top:32px}
+.seal{position:absolute;bottom:22px;right:26px;width:58px;height:58px;border-radius:50%;background:#9b4c3e;color:#f9e9d0;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:25px;box-shadow:0 4px 12px #733b3026;transform:rotate(-12deg)}
+.footer{margin:28px auto 0;text-align:center;color:#a0927b;font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:.12em}
+@media(max-width:760px){
+ #home{padding:25px 25px 50px;align-items:flex-start}.topmark{top:19px;left:25px}
+ .hero{grid-template-columns:1fr;gap:0;margin:100px auto 0}.hero-copy{position:relative;z-index:2}
+ .eyebrow{margin-bottom:27px}h1{font-size:clamp(82px,19vw,125px)}.script{font-size:clamp(78px,18vw,118px);margin-bottom:20px}
+ .intro{line-height:1.85;max-width:520px}.scene{height:390px;min-height:350px;margin-top:-2px}
+ .tree{transform:scale(.78);transform-origin:center center;margin-top:-10px}.tree-wrap{height:390px}
+ .cookie{left:4%;top:8%;font-size:52px}.candy{right:5%;top:20%}.gift{right:7%;bottom:12%;font-size:54px}
+ #letterPage{padding:35px 13px 55px}.letter-top{padding:0 5px}.letter-brand{font-size:18px}
+ .letter-deco{font-size:45px}.cookie-deco{left:-8px;top:-18px}.gift-deco{right:-4px;top:-25px}
+ .letter{border-radius:24px 24px 3px 3px;padding:52px 25px 65px}.letter:before{inset:8px;border-radius:17px 17px 2px 2px}
+ .letter-label{font-size:9px;letter-spacing:.2em;gap:10px;margin-bottom:28px}.letter-label:before,.letter-label:after{width:25px}
+ .letter-copy{font-size:20px;line-height:1.75}.seal{width:46px;height:46px;font-size:20px;right:17px;bottom:15px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+
+<main>
+<section id="home" class="page">
+  <div class="topmark"> Christmas for my dear only</div>
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Love youuuu</div>
+      <h1>Merry</h1>
+      <div class="script">Christmas</div>
+      <p class="intro">There are little surprises waiting, so take your time and have a look around.</p>
+    </div>
+    <div class="scene" aria-label="A decorated Christmas tree">
+      <div class="glow"></div>
+      <div class="cookie">🍪</div><div class="candy">🍬</div>
+      <div class="sparkle s1">✧</div><div class="sparkle s2">✧</div><div class="sparkle s3">✦</div>
+      <div class="tree-wrap" id="openTree" role="button" tabindex="0" aria-label="Open Christmas letter">
+        <div class="star">✦</div>
+        <div class="tree">
+          <i class="bauble b1"></i><i class="bauble b2"></i><i class="bauble b3"></i><i class="bauble b4"></i><i class="bauble b5"></i><i class="bauble b6"></i><i class="garland"></i>
+        </div>
+        <div class="trunk"></div>
+      </div>
+      <div class="gift">🎁</div>
+    </div>
+  </div>
+</section>
+
+<section id="letterPage" class="page" aria-label="Christmas letter">
+  <div class="letter-top">
+    <button class="back" id="backHome">← come back</button>
+  </div>
+  <div class="letter-shell">
+    <div class="letter-deco cookie-deco">🍪</div>
+    <div class="letter-deco gift-deco">🎁</div>
+    <article class="letter">
+      <div class="letter-inner">
+        <div class="letter-label">đọc thư cụa iem đi mò</div>
+        <h2 class="salutation">Dear my love,</h2>
+        <div class="letter-copy">
+          <p>It’s crazy to think it’s already been two months since we started whatever <em>this</em> is.</p>
+          <p>I know things between us didn’t exactly start in the most innocent or traditional way, and honestly, I’m not even mad about it. We skipped a lot of the usual small talk and went straight into the tension, the late nights, and the kind of chemistry that’s pretty hard to ignore.</p>
+          <p>I just wanted to tell you that I’ve really been enjoying all of it. I love how effortless it feels with you, and how I don’t have to pretend to be anything I’m not when we’re together. You always keep things so much fun and lovely.</p>
+          <p>No pressure, no labels, but I just wanted to put it out there that I’m glad we crossed paths, and I’m definitely looking forward to seeing where we go from here.</p>
+        </div>
+        <div class="signoff">Yours,</div>
+        <div class="signature">Phuong Giang</div>
+        <div class="bottom-sprig">✦✦✦✦ ✦ ✦✦✦✦</div>
+      </div>
+      <div class="seal">♥</div>
+    </article>
+  </div>
+  <div class="footer">emyeuanhh</div>
+</section>
+</main>
+<script>
+const snow=document.getElementById('snow');
+for(let i=0;i<38;i++){
+ const f=document.createElement('i');f.className='flake';
+ const size=2+Math.random()*4;f.style.width=size+'px';f.style.height=size+'px';
+ f.style.left=Math.random()*100+'%';f.style.animationDuration=(9+Math.random()*13)+'s';
+ f.style.animationDelay=(-Math.random()*20)+'s';f.style.setProperty('--drift',(Math.random()*100-50)+'px');
+ snow.appendChild(f);
+}
+const home=document.getElementById('home'),letter=document.getElementById('letterPage');
+function showLetter(){home.style.display='none';letter.classList.add('show');window.scrollTo({top:0,behavior:'smooth'});}
+function showHome(){letter.classList.remove('show');letter.style.display='none';home.style.display='flex';window.scrollTo({top:0,behavior:'smooth'});}
+const treeTrigger=document.getElementById('openTree');
+treeTrigger.addEventListener('click',showLetter);
+treeTrigger.addEventListener('keydown',event=>{
+ if(event.key==='Enter'||event.key===' '){event.preventDefault();showLetter();}
+});
+document.getElementById('backHome').addEventListener('click',showHome);
+</script>
+</body>
+</html>
